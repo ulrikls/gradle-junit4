@@ -1,15 +1,15 @@
-This project contains two JUnit4 test - one in a suite and one not in a suite.
-The test in a suite has been excluded by the filter in the test task.
+This project contains two JUnit4 tests and two JUnit6 tests - each JUnit version with a test in a suite and a test not in a suite.
+The tests in a suite have been excluded by the filter in the test task.
 
-With with Gradle 9.2.1, both tests are run.
-With Gradle 9.3.1, only the test not in a suite is run. 
+With with Gradle 9.2.1, all tests are run.
+With Gradle 9.3.1, the JUnit4 test in a suite is not run, and the JUnit6 suite fails because it doesn't have any tests. 
 
 
 ## Using Gradle 9.2.1
 
 `./gradlew wrapper --gradle-version 9.2.1`
 
-Both tests are run (the excluded test is run through the suite):
+All tests are run (the excluded tests are run through the suite):
 
 `./gradlew test`
 
@@ -18,6 +18,6 @@ Both tests are run (the excluded test is run through the suite):
 
 `./gradlew wrapper --gradle-version 9.3.1`
 
-The excluded test is not run:
+The excluded tests are not run, and the JUnit6 suite fails:
 
 `./gradlew test`
